@@ -1,0 +1,62 @@
+{
+  "description": "Periodically starts a safe agent check-in using HEARTBEAT.md, with a manual command and configurable interval.",
+  "entry": "init.luau",
+  "id": "heartbeat",
+  "name": "Heartbeat",
+  "permissions": [
+    "ui.add",
+    "sessions.read",
+    "messages.read",
+    "messages.send"
+  ],
+  "settings": [
+    {
+      "default": "acp.codebuddy-code",
+      "description": "The provider used for each heartbeat check-in.",
+      "id": "harness",
+      "kind": "choice",
+      "label": "Check-in agent",
+      "options": [
+        {
+          "label": "CodeBuddy · Hy4.1 Flash",
+          "value": "acp.codebuddy-code"
+        },
+        {
+          "label": "Zeron default",
+          "value": "default"
+        }
+      ],
+      "section": "Agent"
+    },
+    {
+      "default": false,
+      "description": "Start agent check-ins in new chats at the chosen interval. Off by default.",
+      "id": "schedule",
+      "kind": "switch",
+      "label": "Enable scheduled check-ins",
+      "section": "Schedule"
+    },
+    {
+      "default": 60,
+      "id": "interval_minutes",
+      "kind": "number",
+      "label": "Check-in interval",
+      "max": 360,
+      "min": 15,
+      "section": "Schedule",
+      "step": 15,
+      "unit": "minutes"
+    }
+  ],
+  "signature": {
+    "files": {
+      "README.md": "c07d9738a21d9c04f83eafc87a5aeedddcce796673a961c0d992b61d59619f2e",
+      "init.luau": "2fd7b1d079487ca433a202f37a2bccb073fe386d85935c18a39ef9629c0a86d3",
+      "locales/en.json": "a2cf18234626549b2b81f009a5bf4737d5e5cb54198221808d0fa5951c70846c",
+      "zeron.luau": "66b8049da842b0dcd38bedd461c74ae3aa0863249032a1246a4086fea44d6185"
+    },
+    "key": "pkuxlSHS6UTShkmbl-S_C218IEynoVUpOOnAb-cW0aM",
+    "sig": "Vc0wtT76TSzNLSINbBSksyjprr4Qvxdua-ckyzncNxh2gQmv74_onOrDw2x9B3eQtwKEo69bN81LE1EZATXPCQ"
+  },
+  "version": "0.1.0"
+}

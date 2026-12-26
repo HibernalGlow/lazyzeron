@@ -1,0 +1,26 @@
+{
+  "description": "Open a regular new chat draft with a Markdown transcript through the selected message. Send when ready.",
+  "entry": "init.luau",
+  "id": "message-fork",
+  "name": "Message Fork",
+  "permissions": [
+    "ui.add",
+    "sessions.read",
+    "messages.read",
+    "files.read",
+    "compose",
+    "navigate"
+  ],
+  "signature": {
+    "files": {
+      "README.md": "f5d271d776cdfcb155caf3c4a7eec3e6deb5af01741fb3ab4fde938a2a6b7b69",
+      "init.luau": "0fc8f1e347b372716c071d0fab68dcc2a2bc47121cd65bb9dc763efe79ee8c72",
+      "locales/en.json": "a66cb19e4e14bc42ad279877afadc9e0ee9ef0c2e81cc79db0182fa6d5ff287f",
+      "locales/zh-Hans.json": "b5a7e5bab58122fcbe3c3b4bd88a6c2a00a983ad81ee78059db15d193a7ece84",
+      "zeron.luau": "66b8049da842b0dcd38bedd461c74ae3aa0863249032a1246a4086fea44d6185"
+    },
+    "key": "pkuxlSHS6UTShkmbl-S_C218IEynoVUpOOnAb-cW0aM",
+    "sig": "I6q2b028_8jgOPmBUse8Xw-ppDVjr_hsncNZzUOrQToJqDa0rTT0sNJHLSDsowWvb1p9Ekt56P-jJZBd36_cBA"
+  },
+  "version": "0.5.1"
+}

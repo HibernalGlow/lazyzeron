@@ -16,6 +16,10 @@
 zeron tool call install_plugin '{"url":"https://github.com/HibernalGlow/zeron-codebuddy-credits/releases/latest"}'
 ```
 
+## 其他插件
+
+Heartbeat 和 Message Fork 也已收进本仓库，可在 [Zeron 插件合集说明](PLUGINS.md) 中分别安装。
+
 ## 如何读倍率
 
 例如，两个同名的 Hy4.1 flash 可以分别显示为 `免费 ×0.00` 和 `付费 ×0.03`。菜单会显示同名模型各自的 ID，选择时也使用 ID。示例仅用于说明，实际倍率取自当前设备的模型目录。
