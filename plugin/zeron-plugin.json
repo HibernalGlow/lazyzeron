@@ -1,0 +1,33 @@
+{
+  "commands": [
+    "zeron"
+  ],
+  "description": "查看 CodeBuddy 的 Credit 倍率，按价格排序并切换当前对话的模型。",
+  "entry": "init.luau",
+  "icon": "icon.svg",
+  "id": "codebuddy-credits",
+  "name": "CodeBuddy Credits",
+  "permissions": [
+    "ui.add",
+    "sessions.read",
+    "models.read",
+    "models.set",
+    "commands"
+  ],
+  "signature": {
+    "files": {
+      "README.md": "16821ece1dfc52c017e182e0b1264f8f54e51209685e3c3cc09f2488b954652d",
+      "catalog.luau": "e6e92132eb31adfc7c80021bc9159b729fef4cf17976023eec0e7981476576f6",
+      "controller.luau": "077f38760941557627764008020829c11f14f529d0755bb8789460c650658ab8",
+      "icon.svg": "0d36c02630116adbad197b8b0b69110ea8595809905150d124909f55d8f81f34",
+      "init.luau": "df15ef2041b93606ed2043e2745d0fcc016a3924dbb19885ea001289507566cc",
+      "locales/en.json": "96dfbdc6113efe40b0a96a1f14fc680a0d88421731038b3b2b8a64e427783928",
+      "locales/zh-Hans.json": "139d6b65305da38b14e96709dafe5cecdb4645c9e707383a816f0a43654bd73f",
+      "transport.luau": "9685e6690d315325d818af97b9721c526749e121605f1c4a77050701dde050fe",
+      "zeron.luau": "66b8049da842b0dcd38bedd461c74ae3aa0863249032a1246a4086fea44d6185"
+    },
+    "key": "pkuxlSHS6UTShkmbl-S_C218IEynoVUpOOnAb-cW0aM",
+    "sig": "wuWKpM_cu_va6JnUGUyhX4hZVqS35Mi3AD_-Idk2eiVItYVSUZxc5zbDAEhW2ARyMUrmR_OYFsIizMegW-ojCg"
+  },
+  "version": "0.1.0"
+}

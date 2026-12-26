@@ -1,0 +1,16 @@
+{
+  "unknown": "Unknown",
+  "free": "Free",
+  "paid": "Paid",
+  "search": "Search CodeBuddy models",
+  "asc": "Sort by lowest multiplier",
+  "desc": "Sort by highest multiplier",
+  "refresh": "Refresh multipliers",
+  "loading": "Loading…",
+  "failed": "Rates unavailable",
+  "retry": "Check that zeron is on PATH and CodeBuddy is connected, then refresh.",
+  "noResults": "No matching models",
+  "switching": "Switching…",
+  "switchFailed": "Could not switch this chat’s model. Try again when it is idle.",
+  "title": "Credit multiplier"
+}

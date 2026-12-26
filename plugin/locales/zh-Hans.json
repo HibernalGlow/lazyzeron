@@ -1,0 +1,16 @@
+{
+  "unknown": "未知",
+  "free": "免费",
+  "paid": "付费",
+  "search": "搜索 CodeBuddy 模型",
+  "asc": "按倍率从低到高",
+  "desc": "按倍率从高到低",
+  "refresh": "刷新倍率",
+  "loading": "正在读取…",
+  "failed": "倍率暂不可用",
+  "retry": "请检查 zeron 是否在 PATH 中、CodeBuddy 是否已连接，然后刷新。",
+  "noResults": "没有匹配的模型",
+  "switching": "正在切换…",
+  "switchFailed": "切换模型失败，请在会话空闲后重试。",
+  "title": "Credit 倍率"
+}
