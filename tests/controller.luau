@@ -1,7 +1,7 @@
 local Controller = require("../plugin/controller")
 local provider = require("../plugin/catalog").provider
-local session, effect, cleanup, changed, toast, tick
-local reads, commands, writes = {}, {}, {}
+local session, route, effect, cleanup, changed, toast, tick
+local reads, commands, writes, defaults = {}, {}, {}, {}
 local function promise(queue, args)
     local p = { args = args }
     function p:after(ok, fail) self.ok, self.fail = ok, fail end
@@ -17,7 +17,7 @@ local ui = {
     use_state = state, effect = function(fn) effect = fn fn() end,
     on_cleanup = function(fn) cleanup = fn end,
     json = {
-        encode = function(r) return r.params.arguments.device end,
+        encode = function(r) return tostring(r.params.arguments.device or "local") end,
         decode = function(rate)
             return {id = 2, result = {structuredContent = {harness = provider, models = {
                 {id = "flash", description = "x0.00"}, {id = "flash-paid", description = rate},
@@ -26,12 +26,17 @@ local ui = {
     },
 }
 local zeron = {
-    live = function() return function() return session end end,
+    live = function(name)
+        return function()
+            return if name == "route" then route else session
+        end
+    end,
     on = function(_, fn) changed = fn return noop end,
     every = function(_, fn) tick = fn return noop end,
     window = function() return {shown = true} end,
     chat_model = function(id) return promise(reads, id) end,
     set_model = function(req) return promise(writes, req) end,
+    set_default_model = function(req) return promise(defaults, req) end,
     run = function(program, args, opts)
         assert(program == "zeron" and #args == 1 and args[1] == "mcp")
         return promise(commands, opts)
@@ -40,7 +45,16 @@ local zeron = {
     toast = function(msg) toast = msg end, s = function(key) return key end,
 }
 local c = Controller(zeron, ui)
-local function visit(id) session = {id = id, device = "device-" .. id} effect() end
+local function visit(id)
+    route = {name = "session", session = id}
+    session = {id = id, device = "device-" .. id}
+    effect()
+end
+local function new_chat_page()
+    route = {name = "home"}
+    session = nil
+    effect()
+end
 local free = {provider = provider, model = "flash"}
 local paid = {provider = provider, model = "flash-paid"}
 assert(not c.visible:get() and #reads == 0)
@@ -89,4 +103,14 @@ visit("d")
 cleanup()
 reads[7].ok(free)
 assert(not c.visible:get() and #commands == 4)
-print("PASS  visibility, device routing, late responses, switching, rejection, refresh, cleanup")
+new_chat_page()
+assert(c.visible:get() and c.new_chat:get() and #commands == 5)
+commands[5].ok({status = 0, stdout = "x0.03"})
+assert(c.catalog:get().byId["flash-paid"])
+c.choose("flash-paid")
+assert(#defaults == 1 and defaults[1].args.harness == provider and defaults[1].args.model == "flash-paid")
+defaults[1].ok()
+assert(c.current:get() == "flash-paid" and c.selected:get() == "flash-paid")
+visit("e")
+assert(not c.new_chat:get() and not c.visible:get())
+print("PASS  existing chat, new chat default selection, device routing, late responses, switching, rejection, refresh, cleanup")

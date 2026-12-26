@@ -12,5 +12,6 @@
   "noResults": "No matching models",
   "switching": "Switching…",
   "switchFailed": "Could not switch this chat’s model. Try again when it is idle.",
-  "title": "Credit multiplier"
+  "title": "Credit multiplier",
+  "chooseModel": "Choose a CodeBuddy model"
 }

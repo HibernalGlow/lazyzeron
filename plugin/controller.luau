@@ -3,12 +3,15 @@ local Transport = require("./transport")
 
 return function(zeron, ui)
     local session = zeron.live("session")
+    local route = zeron.live("route")
+    local project = zeron.live("project")
     local visible = ui.use_state(false)
     local current = ui.use_state(nil)
     local selected = ui.use_state(nil)
     local catalog = ui.use_state(nil)
     local switching = ui.use_state(false)
     local failed = ui.use_state(false)
+    local new_chat = ui.use_state(false)
     local chat, device
     local generation, lookup = 0, 0
     local loading = false
@@ -61,6 +64,22 @@ return function(zeron, ui)
         if active and (not data or not data.byId[id]) then refresh() end
     end
 
+    local function update_new()
+        generation += 1
+        lookup += 1
+        loading = false
+        local p = project()
+        chat, device = nil, if p then p.device else nil
+        new_chat:set(true)
+        visible:set(true)
+        switching:set(false)
+        failed:set(false)
+        current:set(nil)
+        selected:set(nil)
+        catalog:set(nil)
+        refresh()
+    end
+
     local function sync()
         if not chat then return end
         lookup += 1
@@ -74,8 +93,15 @@ return function(zeron, ui)
 
     ui.effect(function()
         local s = session()
+        local r = route()
+        local home = r and r.name == "home" and not r.session
+        if home then
+            if not new_chat:peek() then update_new() elseif not catalog:peek() then refresh() end
+            return
+        end
         local id = s and s.id
         local host = s and s.device
+        if new_chat:peek() then new_chat:set(false) end
         if chat == id and host == device then return end
         chat, device = id, host
         lookup += 1
@@ -84,6 +110,11 @@ return function(zeron, ui)
     end)
 
     local off = zeron.on("model.changed", function(event)
+        if event.default and event.provider == Catalog.provider and new_chat:peek() then
+            current:set(event.model)
+            selected:set(event.model)
+            return
+        end
         if chat and event.chat == chat then
             lookup += 1
             update(event)
@@ -104,7 +135,23 @@ return function(zeron, ui)
         -- Dropdown changes its value before on_choose. Wait for Zeron's acknowledgement.
         selected:set(current:peek())
         local data = catalog:peek()
-        if not chat or not data or not data.byId[id] or switching:peek() or id == current:peek() then return end
+        if not data or not data.byId[id] or switching:peek() then return end
+        if new_chat:peek() then
+            if id == current:peek() then return end
+            switching:set(true)
+            zeron.set_default_model({ harness = Catalog.provider, model = id }):after(function()
+                if not new_chat:peek() then return end
+                current:set(id)
+                selected:set(id)
+                switching:set(false)
+            end, function()
+                switching:set(false)
+                selected:set(current:peek())
+                zeron.toast(zeron.s("switchFailed"))
+            end)
+            return
+        end
+        if not chat or id == current:peek() then return end
         local ticket = generation
         switching:set(true)
         zeron.set_model({ chat = chat, model = id }):after(function()
@@ -121,6 +168,6 @@ return function(zeron, ui)
 
     return {
         visible = visible, current = current, selected = selected, catalog = catalog,
-        failed = failed, switching = switching, refresh = refresh, choose = choose,
+        failed = failed, switching = switching, new_chat = new_chat, refresh = refresh, choose = choose,
     }
 end

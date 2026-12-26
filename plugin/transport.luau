@@ -2,7 +2,7 @@ local Catalog = require("./catalog")
 local M = {}
 
 -- 'zeron tool' requires an agent environment. The stdio client also works in a window.
-local handshake = [[{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2025-06-18","capabilities":{},"clientInfo":{"name":"codebuddy-credits","version":"0.1.0"}}}
+local handshake = [[{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2025-06-18","capabilities":{},"clientInfo":{"name":"codebuddy-credits","version":"0.2.0"}}}
 {"jsonrpc":"2.0","method":"notifications/initialized","params":{}}
 ]]
 function M.input(encode, device)

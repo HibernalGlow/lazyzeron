@@ -12,6 +12,7 @@ local function toolbar()
         local data = state.catalog:get()
         if not data then return zeron.s("loading") end
         local row = data.byId[state.current:get()]
+        if state.new_chat:get() and not row then return zeron.s("chooseModel") end
         local name = if row then row.label else state.current:get() or "CodeBuddy"
         local rate = if row and row.badge then row.badge else zeron.s("unknown")
         return rate .. "  ·  " .. name

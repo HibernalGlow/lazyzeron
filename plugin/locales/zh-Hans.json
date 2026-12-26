@@ -12,5 +12,6 @@
   "noResults": "没有匹配的模型",
   "switching": "正在切换…",
   "switchFailed": "切换模型失败，请在会话空闲后重试。",
-  "title": "Credit 倍率"
+  "title": "Credit 倍率",
+  "chooseModel": "选择 CodeBuddy 模型"
 }
