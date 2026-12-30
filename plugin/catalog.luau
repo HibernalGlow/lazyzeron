@@ -31,7 +31,7 @@ function M.build(models)
     return { rows = rows, byId = byId, counts = counts }
 end
 
-function M.items(catalog, descending, translate)
+function M.items(catalog, descending, translate, limit_info)
     local sorted = table.clone(catalog.rows)
     table.sort(sorted, function(a, b)
         if a.rate == b.rate then
@@ -50,9 +50,17 @@ function M.items(catalog, descending, translate)
             local kind = if row.rate == nil then "unknown" elseif row.rate == 0 then "free" else "paid"
             label ..= " · " .. translate(kind)
         end
+        local parts = {}
+        local status = limit_info and limit_info[row.id]
+        if type(status) == "string" and status ~= "" then
+            table.insert(parts, status)
+        end
+        if catalog.counts[row.label] > 1 then
+            table.insert(parts, row.id)
+        end
         table.insert(items, {
             value = row.id, label = label, tag = row.badge or translate("unknown"),
-            description = if catalog.counts[row.label] > 1 then row.id else nil,
+            description = if #parts > 0 then table.concat(parts, " · ") else nil,
         })
     end
     return items

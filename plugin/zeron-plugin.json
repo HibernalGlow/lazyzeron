@@ -1,8 +1,9 @@
 {
   "commands": [
-    "zeron"
+    "zeron",
+    "python3"
   ],
-  "description": "查看 CodeBuddy 的 Credit 倍率，按价格排序并切换当前对话的模型。",
+  "description": "查看 CodeBuddy 的 Credit 倍率，按价格排序切换模型，并在免费版 Hy4.1 flash 触发限流时自动切换为付费版。",
   "entry": "init.luau",
   "icon": "icon.svg",
   "id": "codebuddy-credits",
@@ -14,20 +15,39 @@
     "models.set",
     "commands"
   ],
-  "signature": {
-    "files": {
-      "README.md": "0642e768a73734f27b1c117240507bb608f26d22f51b0edce4386ec4cff10582",
-      "catalog.luau": "e6e92132eb31adfc7c80021bc9159b729fef4cf17976023eec0e7981476576f6",
-      "controller.luau": "79ada607cad30d3084b4ca91e58c28fe2ce53864d54bc71b6a6ee843dc0529ac",
-      "icon.svg": "0d36c02630116adbad197b8b0b69110ea8595809905150d124909f55d8f81f34",
-      "init.luau": "ce1ca87a6ab6b366450bfe7527d6421642cda7a0c233ab02a4df823e6511a19b",
-      "locales/en.json": "d0a40d54cb0aedc1381aa65682be76162634eea6159ac1776478a0dd39e5ef1e",
-      "locales/zh-Hans.json": "2f20aeff56ad3e197b3a1dfc14239ba0715ceea8332253654642c33b0da12d18",
-      "transport.luau": "929608f84941c75cb494ec5bd2d46dce03a60b9f3f4a60c763a243a66e53b395",
-      "zeron.luau": "66b8049da842b0dcd38bedd461c74ae3aa0863249032a1246a4086fea44d6185"
+  "settings": [
+    {
+      "default": true,
+      "description": "Detect free-tier 429 rate limits from CodeBuddy logs and switch hy4.1-flash / hy4flash-free chats to hy4.1-flash-paid.",
+      "id": "auto_switch_free",
+      "kind": "switch",
+      "label": "Auto-switch free Hy4.1 flash to paid",
+      "section": "Auto switch"
     },
-    "key": "pkuxlSHS6UTShkmbl-S_C218IEynoVUpOOnAb-cW0aM",
-    "sig": "801G6zyNuqVBkyVgZYOAwCPND4SIWvWt7cHWyjlpyHg0M2ChcPt_41xDQ8RLQxNsyacTIv3qzXliqLJftkj3BA"
-  },
-  "version": "0.2.0"
+    {
+      "default": true,
+      "description": "When paid Hy4.1 flash hits account credit exhaustion and free Hy4.1 flash is not currently rate-limited, switch back to free.",
+      "id": "fallback_paid_to_free",
+      "kind": "switch",
+      "label": "Switch paid back to free when exhausted",
+      "section": "Auto switch"
+    },
+    {
+      "default": true,
+      "description": "When the free-tier rate limit resets or recovers, restore chats that this plugin auto-switched to paid back to free. Manual paid selections are never changed.",
+      "id": "restore_free_on_reset",
+      "kind": "switch",
+      "label": "Restore auto-switched chats after reset",
+      "section": "Auto switch"
+    },
+    {
+      "default": true,
+      "description": "Also switch the new-chat default model during free/paid auto-switching.",
+      "id": "switch_default_model",
+      "kind": "switch",
+      "label": "Sync new-chat default on auto-switch",
+      "section": "Auto switch"
+    }
+  ],
+  "version": "0.3.1"
 }

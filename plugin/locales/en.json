@@ -13,5 +13,19 @@
   "switching": "Switching…",
   "switchFailed": "Could not switch this chat’s model. Try again when it is idle.",
   "title": "Credit multiplier",
-  "chooseModel": "Choose a CodeBuddy model"
+  "chooseModel": "Choose a CodeBuddy model",
+  "autoSwitched": "Free Hy4.1 flash hit its rate limit. Switched to paid Hy4.1 flash.",
+  "autoSwitchedAt": "Free Hy4.1 flash hit its rate limit (resets {time}). Switched to paid Hy4.1 flash.",
+  "autoSwitchFailed": "Free Hy4.1 flash hit its rate limit, but switching to paid failed.",
+  "accountExhausted": "CodeBuddy account credits are exhausted. Did not switch to paid Hy4.1 flash.",
+  "limited": "Rate limited",
+  "limitedAt": "Rate limited until {time}",
+  "limitedChip": "Limited",
+  "limitedChipAt": "Limited {time}",
+  "paidFallbackToFree": "Paid Hy4.1 flash credits are exhausted. Switched back to free Hy4.1 flash.",
+  "restoredFree": "Free Hy4.1 flash is available again. Restored auto-switched chats to free.",
+  "bothLimited": "Both free and paid Hy4.1 flash are currently limited.",
+  "bothLimitedAt": "Paid credits are exhausted and free Hy4.1 flash is still limited (resets {time}).",
+  "exhaustedChip": "Exhausted",
+  "exhaustedItem": "Credits exhausted"
 }

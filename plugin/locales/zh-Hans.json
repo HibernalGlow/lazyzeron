@@ -13,5 +13,19 @@
   "switching": "正在切换…",
   "switchFailed": "切换模型失败，请在会话空闲后重试。",
   "title": "Credit 倍率",
-  "chooseModel": "选择 CodeBuddy 模型"
+  "chooseModel": "选择 CodeBuddy 模型",
+  "autoSwitched": "免费版 Hy4.1 flash 触发限流，已自动切换为付费版。",
+  "autoSwitchedAt": "免费版 Hy4.1 flash 触发限流（预计 {time} 重置），已自动切换为付费版。",
+  "autoSwitchFailed": "免费版 Hy4.1 flash 触发限流，但切换付费版失败。",
+  "accountExhausted": "CodeBuddy 账户额度已用尽，未自动切换付费模型。",
+  "limited": "限流中",
+  "limitedAt": "限流至 {time}",
+  "limitedChip": "限流中",
+  "limitedChipAt": "限流 {time}",
+  "paidFallbackToFree": "付费版额度已用尽，已自动切回免费版 Hy4.1 flash。",
+  "restoredFree": "免费版 Hy4.1 flash 已恢复，已将自动切换的对话切回免费版。",
+  "bothLimited": "免费版与付费版 Hy4.1 flash 当前均不可用。",
+  "bothLimitedAt": "付费版额度已用尽，免费版仍在限流中（预计 {time} 重置）。",
+  "exhaustedChip": "额度用尽",
+  "exhaustedItem": "额度已用尽"
 }
